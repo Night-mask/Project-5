@@ -1,0 +1,33 @@
+---
+apiVersion: apps/V1
+kind: Deploymnet
+metadata:
+  name: java-book-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: java-book
+  template:
+    metadata:
+      labels:
+        app: java-book
+    spec:
+      containers:
+        - name: bookserver
+          image:
+          ports:
+            - containerPort: 9090
+---
+apiVersion: V1
+kind: Service
+metadata:
+  name: java-book-service
+spec:
+  type: NodePort
+  selector:
+    app: java-book
+  ports:
+    - port: 9090
+      targetPort: 9090
+      nodePort: 30090
