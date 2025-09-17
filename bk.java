@@ -6,7 +6,7 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-public class BookServer {
+public class bk {
     static List<String> books = new ArrayList<>();
 
     public static void main(String[] args) throws IOException {
